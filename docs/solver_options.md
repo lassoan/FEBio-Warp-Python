@@ -93,7 +93,7 @@ itself overrides the preset. The names are mechanical: a preset's name reads as 
 `pattern_pad="keep_last"`).
 Every preset keeps `pivot="AUTO"`, which is given by itself. An old name is accepted wherever a
 name is, expands to the same keys, and the run's line names both:
-`linear preset: fp32-copy-fp64-refine (now fp32-refine1), exploration only → ...`. The line of a
+`linear preset: fp32-copy-fp64-refine (now fp32-refine1), exploration only -> ...`. The line of a
 preset whose status is "exploration only" says so.
 
 The table is rendered from `LINEAR_PRESETS` and `LINEAR_PRESET_INFO` of `analysis/choices.py` by
@@ -118,7 +118,7 @@ overrides, status=..., when=...)`: a name `<prefix>-<rest>` not starting with `f
 a built-in preset as its base, and keys of the table above over it, each meaning what it means
 given by itself. Its status is not above its base's, and is "exploration only" with FP32 factors,
 a `pivot` other than `AUTO` or an `analysis_gate` above 0. It is then asked for as a built-in one is, and the run's line says what it stands for:
-`linear preset: myproject-reported = fp64-lazy-symmetric + pivot="NONE", exploration only → ...`.
+`linear preset: myproject-reported = fp64-lazy-symmetric + pivot="NONE", exploration only -> ...`.
 The package must be imported before the command line parses, by a wrapper that then calls
 `febio_warp.__main__.main`: the stock `python -m febio_warp` loads none.
 

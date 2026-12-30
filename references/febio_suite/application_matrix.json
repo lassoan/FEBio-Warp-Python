@@ -16,7 +16,7 @@
     "analyses": 121,
     "seconds_analysis": 2.09,
     "end_time": 2.9999999999999787,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -38,7 +38,7 @@
      "analyses": 121,
      "seconds_analysis": 2.19,
      "end_time": 2.9999999999999787,
-     "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+     "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
      "linear_preset": "fp64",
      "gpu_processes_before": 1,
      "host_load": [
@@ -74,7 +74,7 @@
     "analyses": 3,
     "seconds_analysis": 0.1,
     "end_time": 2.9999999999999787,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -96,7 +96,7 @@
      "analyses": 3,
      "seconds_analysis": 0.11,
      "end_time": 2.9999999999999787,
-     "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+     "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
      "linear_preset": "fp64-lazy",
      "gpu_processes_before": 1,
      "host_load": [
@@ -171,7 +171,7 @@
       "analyses": 3,
       "seconds_analysis": 0.1,
       "end_time": 2.9999999999999787,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -206,7 +206,7 @@
       "analyses": 3,
       "seconds_analysis": 0.1,
       "end_time": 2.9999999999999787,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -229,7 +229,7 @@
       "analyses": 3,
       "seconds_analysis": 0.1,
       "end_time": 2.9999999999999787,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -318,7 +318,7 @@
     "analyses": 1,
     "seconds_analysis": 0.04,
     "end_time": 31.0,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -340,7 +340,7 @@
      "analyses": 1,
      "seconds_analysis": 0.04,
      "end_time": 31.0,
-     "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+     "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
      "linear_preset": "fp64",
      "gpu_processes_before": 1,
      "host_load": [
@@ -376,7 +376,7 @@
     "analyses": 1,
     "seconds_analysis": 0.04,
     "end_time": 31.0,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -450,7 +450,7 @@
       "analyses": 1,
       "seconds_analysis": 0.04,
       "end_time": 31.0,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -485,7 +485,7 @@
       "analyses": 1,
       "seconds_analysis": 0.04,
       "end_time": 31.0,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -508,7 +508,7 @@
       "analyses": 1,
       "seconds_analysis": 0.04,
       "end_time": 31.0,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -597,7 +597,7 @@
     "analyses": 166,
     "seconds_analysis": 10.06,
     "end_time": 0.02,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -619,7 +619,7 @@
      "analyses": 166,
      "seconds_analysis": 9.88,
      "end_time": 0.02,
-     "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+     "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
      "linear_preset": "fp64",
      "gpu_processes_before": 1,
      "host_load": [
@@ -655,7 +655,7 @@
     "analyses": 92,
     "seconds_analysis": 5.56,
     "end_time": 0.02,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -677,7 +677,7 @@
      "analyses": 92,
      "seconds_analysis": 5.52,
      "end_time": 0.02,
-     "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+     "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
      "linear_preset": "fp64-lazy",
      "gpu_processes_before": 1,
      "host_load": [
@@ -752,7 +752,7 @@
       "analyses": 92,
       "seconds_analysis": 5.56,
       "end_time": 0.02,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -787,7 +787,7 @@
       "analyses": 92,
       "seconds_analysis": 5.54,
       "end_time": 0.02,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -810,7 +810,7 @@
       "analyses": 92,
       "seconds_analysis": 5.58,
       "end_time": 0.02,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -1084,7 +1084,7 @@
     "analyses": 147,
     "seconds_analysis": 10.11,
     "end_time": 0.01,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -1120,7 +1120,7 @@
     "analyses": 76,
     "seconds_analysis": 5.38,
     "end_time": 0.01,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -1194,7 +1194,7 @@
       "analyses": 76,
       "seconds_analysis": 5.38,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -1229,7 +1229,7 @@
       "analyses": 76,
       "seconds_analysis": 5.23,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -1252,7 +1252,7 @@
       "analyses": 76,
       "seconds_analysis": 5.26,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -1341,7 +1341,7 @@
     "analyses": 87,
     "seconds_analysis": 3.66,
     "end_time": 0.01,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -1363,7 +1363,7 @@
      "analyses": 87,
      "seconds_analysis": 3.69,
      "end_time": 0.01,
-     "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+     "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
      "linear_preset": "fp64",
      "gpu_processes_before": 1,
      "host_load": [
@@ -1399,7 +1399,7 @@
     "analyses": 31,
     "seconds_analysis": 1.4,
     "end_time": 0.01,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -1421,7 +1421,7 @@
      "analyses": 31,
      "seconds_analysis": 1.32,
      "end_time": 0.01,
-     "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+     "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
      "linear_preset": "fp64-lazy",
      "gpu_processes_before": 1,
      "host_load": [
@@ -1496,7 +1496,7 @@
       "analyses": 31,
       "seconds_analysis": 1.4,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -1531,7 +1531,7 @@
       "analyses": 31,
       "seconds_analysis": 1.35,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -1554,7 +1554,7 @@
       "analyses": 31,
       "seconds_analysis": 1.35,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -1642,7 +1642,7 @@
     "analyses": 81,
     "seconds_analysis": 2.43,
     "stopped": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "reason": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
     "reached": 0.00661752,
     "linear_preset": "fp64",
@@ -1678,7 +1678,7 @@
     "analyses": 19,
     "seconds_analysis": 0.67,
     "stopped": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "reason": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
     "reached": 0.00661752,
     "linear_preset": "fp64-lazy",
@@ -1720,7 +1720,7 @@
       "analyses": 19,
       "seconds_analysis": 0.67,
       "stopped": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "reason": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
       "reached": 0.00661752,
       "linear_preset": "fp64-lazy",
@@ -1756,7 +1756,7 @@
       "analyses": 19,
       "seconds_analysis": 0.63,
       "stopped": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "reason": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
       "reached": 0.00661752,
       "linear_preset": "fp64-lazy",
@@ -1780,7 +1780,7 @@
       "analyses": 19,
       "seconds_analysis": 0.67,
       "stopped": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "reason": "SolveError: a node moved 0.515 in one iterate, more than R_out 0.5",
       "reached": 0.00661752,
       "linear_preset": "fp64-lazy",
@@ -1858,7 +1858,7 @@
     "analyses": 122,
     "seconds_analysis": 6.52,
     "end_time": 0.02,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -1893,7 +1893,7 @@
     "analyses": 49,
     "seconds_analysis": 2.64,
     "end_time": 0.02,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -1967,7 +1967,7 @@
       "analyses": 49,
       "seconds_analysis": 2.64,
       "end_time": 0.02,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2002,7 +2002,7 @@
       "analyses": 49,
       "seconds_analysis": 2.66,
       "end_time": 0.02,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2025,7 +2025,7 @@
       "analyses": 49,
       "seconds_analysis": 2.64,
       "end_time": 0.02,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2114,7 +2114,7 @@
     "analyses": 100,
     "seconds_analysis": 9.37,
     "end_time": 0.01,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -2149,7 +2149,7 @@
     "analyses": 23,
     "seconds_analysis": 2.6,
     "end_time": 0.01,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -2223,7 +2223,7 @@
       "analyses": 23,
       "seconds_analysis": 2.6,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2258,7 +2258,7 @@
       "analyses": 23,
       "seconds_analysis": 2.2,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2281,7 +2281,7 @@
       "analyses": 23,
       "seconds_analysis": 2.2,
       "end_time": 0.01,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2370,7 +2370,7 @@
     "analyses": 737,
     "seconds_analysis": 266.6,
     "end_time": 2.9999999999999787,
-    "linear_solve": "linear preset: fp64 \u2192 linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
+    "linear_solve": "linear preset: fp64 -> linear_solver \"cudss\", contact_pattern \"pairs\", FP64 factors, refine 0 (overrides: linear_solver \"cudss\")",
     "linear_preset": "fp64",
     "gpu_processes_before": 1,
     "host_load": [
@@ -2405,7 +2405,7 @@
     "analyses": 64,
     "seconds_analysis": 25.09,
     "end_time": 2.9999999999999787,
-    "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+    "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
     "linear_preset": "fp64-lazy",
     "gpu_processes_before": 1,
     "host_load": [
@@ -2479,7 +2479,7 @@
       "analyses": 64,
       "seconds_analysis": 25.09,
       "end_time": 2.9999999999999787,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2514,7 +2514,7 @@
       "analyses": 64,
       "seconds_analysis": 25.97,
       "end_time": 2.9999999999999787,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [
@@ -2537,7 +2537,7 @@
       "analyses": 64,
       "seconds_analysis": 24.37,
       "end_time": 2.9999999999999787,
-      "linear_solve": "linear preset: fp64-lazy \u2192 linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
+      "linear_solve": "linear preset: fp64-lazy -> linear_solver \"cudss-lazy\", contact_pattern \"neighbours\", FP64 factors, refine 0 (overrides: none)",
       "linear_preset": "fp64-lazy",
       "gpu_processes_before": 1,
       "host_load": [

@@ -835,7 +835,7 @@ def register_linear_preset(name: str, base: str, overrides: dict | None = None, 
         )
 
     A run's line names it with what it stands for:
-    `linear preset: myproject-reported = fp64-lazy-symmetric + pivot="NONE", exploration only → ...`.
+    `linear preset: myproject-reported = fp64-lazy-symmetric + pivot="NONE", exploration only -> ...`.
 
     The package that registers it must be imported before the command line
     parses its arguments, for example by a wrapper of its own that imports
@@ -1244,7 +1244,7 @@ def linear_line(
     said = ", ".join(
         f'{key} "{value}"' if isinstance(value, str) else f"{key} {value}" for key, value in settings.overrides
     )
-    return f"linear preset: {preset_label(settings.preset)} \u2192 {body} (overrides: {said or 'none'})"
+    return f"linear preset: {preset_label(settings.preset)} -> {body} (overrides: {said or 'none'})"
 
 
 def choice(argument: str) -> Choice:

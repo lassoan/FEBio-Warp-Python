@@ -4,7 +4,9 @@
 over a node set at the end of the run, against a central difference of two
 runs of the tool's own `fd` mode (docs/design/sensitivity.md, section 15)."""
 
+import contextlib
 import importlib
+import io
 import json
 import pathlib
 import tempfile
@@ -115,13 +117,19 @@ class Arguments(unittest.TestCase):
                 f'input = "{INPUT.as_posix()}"\npreset = "febio"\nlinear_preset = "fp64-lazy"\n'
             )
             common = ["--device", DEVICE, "--tol", "1e-10", "--output", "y0"]
-            main(["fd", str(out / "r.toml"), str(out / "a.json"), *common, "--linear-preset", "fp64"])
+            # Standard output as a file or a pipe has it on Windows (cp1252):
+            # the line is printed there, so it is in ASCII.
+            screen = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+            with contextlib.redirect_stdout(screen):
+                main(["fd", str(out / "r.toml"), str(out / "a.json"), *common, "--linear-preset", "fp64"])
+            screen.flush()
+            self.assertIn(b"linear preset: fp64 -> ", screen.buffer.getvalue())
             info = json.loads((out / "a.json").read_text())
         self.assertEqual((info["linear_preset"], info["linear_solver"]), ("fp64", "auto"))
         self.assertEqual(info["pivot"], "AUTO")
         self.assertIs(info["symmetric"], False)
         self.assertEqual(info["choices"]["contact_pattern"], "pairs")
-        self.assertTrue(info["linear solve"].startswith("linear preset: fp64 \u2192"), info["linear solve"])
+        self.assertTrue(info["linear solve"].startswith("linear preset: fp64 -> "), info["linear solve"])
 
     def test_the_symmetric_type_of_the_run_file(self):
         """The run file's symmetric with a linear solver that is not cuDSS

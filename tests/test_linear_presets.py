@@ -236,7 +236,7 @@ class Expand(unittest.TestCase):
         self.assertEqual((cudss.ANALYSIS_GATE, cudss.PATTERN_PAD), (0.0, "none"))
         self.assertEqual(
             linear_line(linear_settings("fp64"), "auto", "float64", 0),
-            'linear preset: fp64 \u2192 linear_solver "auto", contact_pattern "pairs", FP64 factors, refine 0 '
+            'linear preset: fp64 -> linear_solver "auto", contact_pattern "pairs", FP64 factors, refine 0 '
             "(overrides: none)",
         )
 
@@ -490,7 +490,7 @@ class RunFile(unittest.TestCase):
         self.assertEqual(
             lines_of(text),
             [
-                'linear preset: fp64 \u2192 linear_solver "direct", contact_pattern "pairs", FP64 factors, refine 0 '
+                'linear preset: fp64 -> linear_solver "direct", contact_pattern "pairs", FP64 factors, refine 0 '
                 '(overrides: linear_solver "direct", contact_pattern "pairs")'
             ],
         )
@@ -500,7 +500,7 @@ class RunFile(unittest.TestCase):
         self.assertEqual(
             lines_of(text),
             [
-                f'linear preset: fp64 \u2192 linear_solver "auto" ("{resolved}" in use), contact_pattern "pairs", '
+                f'linear preset: fp64 -> linear_solver "auto" ("{resolved}" in use), contact_pattern "pairs", '
                 'FP64 factors, refine 0 (overrides: linear_solver "auto", contact_pattern "pairs")'
             ],
         )
@@ -547,7 +547,7 @@ class CommandLine(unittest.TestCase):
         )
         self.assertEqual(code, 0, text)
         self.assertIn("Settings of this run: preset febio_warp.", text)
-        self.assertEqual(len(lines_of(text, "linear preset: fp64 \u2192")), 1)
+        self.assertEqual(len(lines_of(text, "linear preset: fp64 ->")), 1)
 
     @unittest.skipUnless(has_cudss_here(), "needs a CUDA device and cuDSS (the gpu extra)")
     def test_cudss_presets_on_the_device(self):
@@ -557,37 +557,37 @@ class CommandLine(unittest.TestCase):
         for argv, line in (
             (
                 ["--linear-preset", "fp64-lazy"],
-                'linear preset: fp64-lazy \u2192 linear_solver "cudss-lazy", contact_pattern "neighbours", '
+                'linear preset: fp64-lazy -> linear_solver "cudss-lazy", contact_pattern "neighbours", '
                 "FP64 factors, refine 0 (overrides: none)",
             ),
             (
                 ["--linear-preset", "fp64-lazy-symmetric"],
-                'linear preset: fp64-lazy-symmetric \u2192 linear_solver "cudss-lazy", contact_pattern '
+                'linear preset: fp64-lazy-symmetric -> linear_solver "cudss-lazy", contact_pattern '
                 '"neighbours", FP64 factors, refine 0, symmetric LDL^T (overrides: none)',
             ),
             (
                 ["--linear-preset", "fp32-refine1"],
-                'linear preset: fp32-refine1, exploration only \u2192 linear_solver "cudss-lazy", contact_pattern '
+                'linear preset: fp32-refine1, exploration only -> linear_solver "cudss-lazy", contact_pattern '
                 '"neighbours", FP32 factors, refine 1 (overrides: none)',
             ),
             (
                 ["--linear-preset", "fp32-copy-fp64-refine"],
-                "linear preset: fp32-copy-fp64-refine (now fp32-refine1), exploration only \u2192 linear_solver "
+                "linear preset: fp32-copy-fp64-refine (now fp32-refine1), exploration only -> linear_solver "
                 '"cudss-lazy", contact_pattern "neighbours", FP32 factors, refine 1 (overrides: none)',
             ),
             (
                 ["--linear-preset", "fp64-lazy", "--factor-dtype", "float32"],
-                'linear preset: fp64-lazy \u2192 linear_solver "cudss-lazy", contact_pattern "neighbours", '
+                'linear preset: fp64-lazy -> linear_solver "cudss-lazy", contact_pattern "neighbours", '
                 'FP32 factors, refine 1 (overrides: factor_dtype "float32")',
             ),
             (
                 ["--linear-preset", "fp64-lazy", "--pivot", "NONE"],
-                'linear preset: fp64-lazy \u2192 linear_solver "cudss-lazy", contact_pattern "neighbours", '
+                'linear preset: fp64-lazy -> linear_solver "cudss-lazy", contact_pattern "neighbours", '
                 'FP64 factors, refine 0, no pivoting, exploration only (overrides: pivot "NONE")',
             ),
             (
                 ["--linear-preset", "fp32-refine1", "--symmetric"],
-                'linear preset: fp32-refine1, exploration only \u2192 linear_solver "cudss-lazy", contact_pattern '
+                'linear preset: fp32-refine1, exploration only -> linear_solver "cudss-lazy", contact_pattern '
                 '"neighbours", FP32 factors, refine 1, symmetric LDL^T (overrides: symmetric True)',
             ),
         ):
@@ -601,12 +601,12 @@ class Line(unittest.TestCase):
     def test_text(self):
         self.assertEqual(
             linear_line(linear_settings("fp64-lazy"), "cudss-lazy", "float64", 0),
-            'linear preset: fp64-lazy \u2192 linear_solver "cudss-lazy", contact_pattern "neighbours", FP64 factors, '
+            'linear preset: fp64-lazy -> linear_solver "cudss-lazy", contact_pattern "neighbours", FP64 factors, '
             "refine 0 (overrides: none)",
         )
         self.assertEqual(
             linear_line(linear_settings("fp64", {"refine": 1, "linear_solver": "cudss"}), "cudss", "float64", 1),
-            'linear preset: fp64 \u2192 linear_solver "cudss", contact_pattern "pairs", FP64 factors, refine 1 '
+            'linear preset: fp64 -> linear_solver "cudss", contact_pattern "pairs", FP64 factors, refine 1 '
             '(overrides: linear_solver "cudss", refine 1)',
         )
         self.assertEqual(
@@ -705,7 +705,7 @@ class Registration(unittest.TestCase):
         self.register("testpkg-reported", "fp64-lazy-symmetric", {"pivot": "NONE"}, status="exploration only")
         self.assertEqual(
             linear_line(linear_settings("testpkg-reported"), "cudss-lazy", "float64", 0, pivot="NONE", symmetric=True),
-            'linear preset: testpkg-reported = fp64-lazy-symmetric + pivot="NONE", exploration only \u2192 '
+            'linear preset: testpkg-reported = fp64-lazy-symmetric + pivot="NONE", exploration only -> '
             'linear_solver "cudss-lazy", contact_pattern "neighbours", FP64 factors, refine 0, no pivoting, '
             "symmetric LDL^T (overrides: none)",
         )
@@ -810,7 +810,7 @@ class Registration(unittest.TestCase):
         self.register()
         self.assertEqual(parser.parse_args(["--linear-preset", self.NAME]).linear_preset, self.NAME)
         line = (
-            f'linear preset: {self.NAME} = fp64 + linear_solver="direct" \u2192 linear_solver "direct", '
+            f'linear preset: {self.NAME} = fp64 + linear_solver="direct" -> linear_solver "direct", '
             'contact_pattern "pairs", FP64 factors, refine 0 (overrides: none)'
         )
         code, text = call(["run", str(PRESSURE), "--device", DEVICE, "--linear-preset", self.NAME, "-o", self.out])
@@ -884,7 +884,7 @@ class Registered(unittest.TestCase):
         self.assertEqual(
             self.logged(linear_settings("fp64", {"linear_solver": self.NAME})),
             [
-                f'linear preset: fp64 \u2192 linear_solver "{self.NAME}", contact_pattern "pairs", FP32 factors, '
+                f'linear preset: fp64 -> linear_solver "{self.NAME}", contact_pattern "pairs", FP32 factors, '
                 f'refine 1 (as the registered solver declares) (overrides: linear_solver "{self.NAME}")'
             ],
         )

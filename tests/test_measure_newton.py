@@ -70,7 +70,7 @@ class MeasureNewton(unittest.TestCase):
             ("fp64", "auto", "float64", 0),
         )
         self.assertEqual(out["choices"]["contact_pattern"], "pairs")
-        self.assertTrue(out["linear_solve"].startswith('linear preset: fp64 \u2192 linear_solver "auto"'))
+        self.assertTrue(out["linear_solve"].startswith('linear preset: fp64 -> linear_solver "auto"'))
         out = measure("newton", "sparse", "--linear-preset", "fp64")
         self.assertEqual(out["linear_solver"], "sparse")
         self.assertTrue(out["linear_solve"].endswith('(overrides: linear_solver "sparse")'), out["linear_solve"])

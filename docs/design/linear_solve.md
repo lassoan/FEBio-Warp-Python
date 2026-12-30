@@ -53,7 +53,7 @@ From Python a preset is `expand(name)`. A run file whose solve would be refused 
 read (`tests/test_linear_presets.py`, `tests/test_cudss_run_options.py`, `tests/test_runfile.py`). Every
 run logs one line:
 
-    linear preset: fp64-lazy → linear_solver "cudss-lazy", contact_pattern "neighbours", FP64 factors, refine 0 (overrides: none)
+    linear preset: fp64-lazy -> linear_solver "cudss-lazy", contact_pattern "neighbours", FP64 factors, refine 0 (overrides: none)
 
 "neighbours" gives the run and the adjoint gradient of "pairs" (`tests/test_contact_pattern.py`,
 Gradients).
