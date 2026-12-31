@@ -172,8 +172,14 @@ class RemeshFrame(unittest.TestCase):
         self.assertEqual(len(model.mesh.nodes), len(self.model.mesh.nodes) - (405 - summary["nodes_after"]))
 
 
+#: The stored output regenerated with another round-off: its coordinates (of
+#: size 10) to this. On an Apple M6, 316 numbers differed, by 1.8e-15 at most.
+ROUND_OFF = 1e-12
+
+
 class Manifest(unittest.TestCase):
-    """--check regenerates a manifest's outputs byte for byte."""
+    """--check regenerates a manifest's outputs byte for byte, where the
+    round-off is that of the machine that stored them (an x86-64 one)."""
 
     def test_check_of_a_small_manifest(self):
         import hashlib
@@ -193,8 +199,18 @@ class Manifest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = pathlib.Path(d, "m.json")
             path.write_text(json.dumps({"outputs": [entry]}))
-            self.assertEqual(rf.check(str(path), str(DECK.parent), d), [])
-            self.assertEqual(pathlib.Path(d, "x.feb").read_bytes(), made.read_bytes())
+            problems = rf.check(str(path), str(DECK.parent), d)
+            here, stored = pathlib.Path(d, "x.feb").read_text("latin-1"), made.read_bytes().decode("latin-1")
+            if here == stored:
+                self.assertEqual(problems, [])
+            else:
+                # Another round-off (seen on Apple silicon): the check says that
+                # the bytes differ, and only the last digits of numbers do.
+                self.assertEqual(problems, ["x.feb: regenerated output differs from the manifest's sha256"])
+                number = re.compile(r"-?\d+\.\d+(?:e[-+]?\d+)?")
+                self.assertEqual(number.sub("#", here), number.sub("#", stored))
+                mine, theirs = (np.array(number.findall(text), dtype=float) for text in (here, stored))
+                np.testing.assert_allclose(mine, theirs, rtol=0, atol=ROUND_OFF)
             path.write_text(json.dumps({"outputs": [dict(entry, output_sha256="0" * 64)]}))
             self.assertEqual(len(rf.check(str(path), str(DECK.parent))), 1)
             path.write_text(json.dumps({"outputs": [dict(entry, source_sha256="0" * 64)]}))
