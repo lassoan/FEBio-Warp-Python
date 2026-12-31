@@ -74,6 +74,7 @@ def meshes_of(stage):
                 "indices": indices,
                 "color": tuple(color[0]) if color else (0.7, 0.7, 0.7),
                 "kind": prim.GetCustomDataByKey("kind") or "faces",
+                "name": prim.GetName(),
             }
         )
     return found
@@ -187,9 +188,10 @@ def scene(meshes, codes, color, window_size, off_screen=True):
     return window, drawn, texts
 
 
-def record(path, target, seconds, fps, size, color):
+def record(path, target, seconds, fps, size, color, poster=None):
     """The video `target` of the stage at `path`. Returns the number of
-    frames written (0 for a stage with no mesh)."""
+    frames written (0 for a stage with no mesh). `poster`: a .jpg of the
+    last frame is written there as well."""
     import imageio_ffmpeg
     import vtk
     from pxr import Usd
@@ -235,6 +237,12 @@ def record(path, target, seconds, fps, size, color):
             frame = np.ascontiguousarray(pixels).tobytes()
             for _ in range(hold if k == len(codes) - 1 else 1):
                 writer.send(frame)
+        if poster is not None:
+            still = vtk.vtkJPEGWriter()
+            still.SetFileName(poster)
+            still.SetQuality(85)
+            still.SetInputConnection(grab.GetOutputPort())
+            still.Write()
     finally:
         writer.close()
         window.Finalize()
