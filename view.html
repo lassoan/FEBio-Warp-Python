@@ -21,6 +21,7 @@ button,select{font:inherit;padding:5px 10px;border:1px solid var(--line);border-
 input[type=range]{flex:1;min-width:160px}#clock{min-width:210px;font-variant-numeric:tabular-nums}
 </style></head><body>
 <header><a href="index.html">All runs</a><b id="name"></b><span id="about" class="dim"></span>
+<span id="from" class="dim"></span>
 <span style="margin-left:auto"><a id="prev" href="#">Previous</a> &nbsp; <a id="next" href="#">Next</a></span></header>
 <div id="stage"><canvas id="canvas"></canvas><div id="note"></div>
 <div id="scale"><span id="top"></span><i></i><span>0</span><br>displacement</div></div>
@@ -38,6 +39,13 @@ const note = $("note"), canvas = $("canvas");
 const gl = canvas.getContext("webgl2", {antialias: true});
 const known = typeof CATALOG_INDEX === "undefined" ? [] : CATALOG_INDEX;
 const at = known.findIndex(r => r.file === wanted);
+if (at >= 0 && typeof CATALOG_SOURCES !== "undefined") {
+  const from = $("from"), me = known[at], s = CATALOG_SOURCES;
+  const add = (href, value) => { const a = document.createElement("a"); a.href = href; a.textContent = value; from.append(a); };
+  if (me.source) { from.append("Source: "); add(me.source, "tests/" + me.module + ".py"); }
+  if (me.input) { from.append("; input: "); add(me.input, me.input.split("/").pop() + " of the FEBio test suite"); }
+  else if (me.suite) { from.append("; this module reads inputs of the "); add(s.suite + "/tree/" + s.suiteCommit, "FEBio test suite"); }
+}
 if (at >= 0 && known.length > 1) {
   $("prev").href = "view.html?run=" + encodeURIComponent(known[(at + known.length - 1) % known.length].file);
   $("next").href = "view.html?run=" + encodeURIComponent(known[(at + 1) % known.length].file);

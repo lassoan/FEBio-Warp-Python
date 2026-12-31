@@ -21,11 +21,21 @@ input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6
 </style></head><body>
 <header><h1>Simulation tests</h1><input id="filter" type="search" placeholder="Filter by test name or text"
  aria-label="Filter"><span id="count" class="dim"></span></header>
+<p id="sources" style="margin:14px 20px 0"></p>
 <main id="main"></main>
 <script src="index.js"></script>
 <script>
 const main = document.getElementById("main"), filter = document.getElementById("filter");
 function text(tag, value, parent) { const e = document.createElement(tag); e.textContent = value; parent.append(e); return e; }
+function link(href, value, parent) { const a = text("a", value, parent); a.href = href; return a; }
+(function sources() {
+  if (typeof CATALOG_SOURCES === "undefined") return;
+  const p = document.getElementById("sources"), s = CATALOG_SOURCES;
+  p.append("Runs of the tests of "); link(s.repository + "/tree/" + s.commit + "/tests", s.repository.split("/").slice(-2).join("/"), p);
+  p.append(" at commit " + s.commit.slice(0, 7) + ". Runs marked “FEBio test suite” are in test modules that read inputs of ");
+  link(s.suite + "/tree/" + s.suiteCommit, s.suite.split("/").slice(-2).join("/"), p);
+  p.append(" (commit " + s.suiteCommit.slice(0, 7) + "), the original source of those models.");
+})();
 function card(run) {
   const a = document.createElement("a");
   a.className = "card"; a.href = "view.html?run=" + encodeURIComponent(run.file);
@@ -47,7 +57,7 @@ function card(run) {
   const p = document.createElement("p");
   text("b", run.name, p);
   if (run.about) { p.append(document.createElement("br")); text("span", run.about, p); }
-  p.append(document.createElement("br")); text("small", run.facts, p);
+  p.append(document.createElement("br")); text("small", run.facts + (run.suite ? " · FEBio test suite" : ""), p);
   a.append(p);
   return a;
 }
@@ -59,7 +69,9 @@ function draw() {
     const hay = (run.test + " " + run.about).toLowerCase();
     if (!words.every(w => hay.includes(w))) continue;
     if (run.module !== group) {
-      group = run.module; text("h2", group, main);
+      group = run.module;
+      const h = document.createElement("h2"); main.append(h);
+      if (run.source) link(run.source, group, h); else h.textContent = group;
       grid = document.createElement("div"); grid.className = "grid"; main.append(grid);
     }
     grid.append(card(run)); shown++;
