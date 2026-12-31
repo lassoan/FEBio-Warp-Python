@@ -294,8 +294,12 @@ OTHER_PATH_NORM_TOLERANCE = 1e-6  # on CUDA, and wherever the count is not FEBio
 # machines, the iteration count of these two says nothing, so it is not
 # asserted (None). The steps and the norm are, and the norm is the check.
 #
+# On an Apple M6 (macOS 27, CPU, Accelerate; December 31, 2026) mi31 took 63
+# steps and 756 iterations, the same on every run, with the norm 1.4e-7 from
+# the stored one. So the slack on its steps is 2: FEBio 61, this code 62 or 63.
+#
 # problem: (slack on steps, slack on iterations, or None for no check).
-ROUND_OFF = {"di03": (0, None), "mi31": (1, None)}
+ROUND_OFF = {"di03": (0, None), "mi31": (2, None)}
 
 
 def stored_values():
