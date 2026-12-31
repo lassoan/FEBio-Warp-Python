@@ -25,6 +25,14 @@ button (or with Shift) moves it; space plays and pauses, the arrow keys go
 one state back or on, the slider goes to any time. The model is drawn with
 WebGL 2 by the script in the page; no library is loaded.
 
+Sources. Every page names where its runs come from: the tests of this
+repository (--repository URL, --commit, by default the commit checked out)
+with a link to each test module, and, for a module that reads inputs of
+FEBio's test suite, that repository at the commit the tests name. A run
+whose index.json entry names its input file links to that file. With
+--public-only the modules that read the FEBio model repository (which is
+not a public git repository) are left out.
+
 Options: --states N (the most states kept for a run in the browser, default
 60: evenly spaced, the last one always), --thumb WxH (default 480x368),
 --seconds S (length of a video, default 3), --force (make again what is
@@ -36,12 +44,29 @@ import argparse
 import base64
 import json
 import os
+import subprocess
 import sys
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import usd_catalog_videos as videos
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPOSITORY = "https://github.com/JolleyLab/FEBio-Warp-Python"
+SUITE = "https://github.com/febiosoftware/TestSuite"
+SUITE_COMMIT = "986005fc1865f5de7f2c789b8153d6f8fe2c0acd"  # as .github/workflows/tests.yml fetches it
+
+
+def reads_of(module):
+    """Which outside inputs the test module reads, by the environment
+    variables its text names: (the FEBio test suite, the model repository)."""
+    try:
+        with open(os.path.join(ROOT, "tests", module + ".py"), encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return False, False
+    return "FEBIO_TEST_SUITE" in text, "FEBIO_MODEL_REPOSITORY" in text
 
 
 def packed(array):
@@ -141,11 +166,21 @@ input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6
 </style></head><body>
 <header><h1>Simulation tests</h1><input id="filter" type="search" placeholder="Filter by test name or text"
  aria-label="Filter"><span id="count" class="dim"></span></header>
+<p id="sources" style="margin:14px 20px 0"></p>
 <main id="main"></main>
 <script src="index.js"></script>
 <script>
 const main = document.getElementById("main"), filter = document.getElementById("filter");
 function text(tag, value, parent) { const e = document.createElement(tag); e.textContent = value; parent.append(e); return e; }
+function link(href, value, parent) { const a = text("a", value, parent); a.href = href; return a; }
+(function sources() {
+  if (typeof CATALOG_SOURCES === "undefined") return;
+  const p = document.getElementById("sources"), s = CATALOG_SOURCES;
+  p.append("Runs of the tests of "); link(s.repository + "/tree/" + s.commit + "/tests", s.repository.split("/").slice(-2).join("/"), p);
+  p.append(" at commit " + s.commit.slice(0, 7) + ". Runs marked \u201cFEBio test suite\u201d are in test modules that read inputs of ");
+  link(s.suite + "/tree/" + s.suiteCommit, s.suite.split("/").slice(-2).join("/"), p);
+  p.append(" (commit " + s.suiteCommit.slice(0, 7) + "), the original source of those models.");
+})();
 function card(run) {
   const a = document.createElement("a");
   a.className = "card"; a.href = "view.html?run=" + encodeURIComponent(run.file);
@@ -167,7 +202,7 @@ function card(run) {
   const p = document.createElement("p");
   text("b", run.name, p);
   if (run.about) { p.append(document.createElement("br")); text("span", run.about, p); }
-  p.append(document.createElement("br")); text("small", run.facts, p);
+  p.append(document.createElement("br")); text("small", run.facts + (run.suite ? " \u00b7 FEBio test suite" : ""), p);
   a.append(p);
   return a;
 }
@@ -179,7 +214,9 @@ function draw() {
     const hay = (run.test + " " + run.about).toLowerCase();
     if (!words.every(w => hay.includes(w))) continue;
     if (run.module !== group) {
-      group = run.module; text("h2", group, main);
+      group = run.module;
+      const h = document.createElement("h2"); main.append(h);
+      if (run.source) link(run.source, group, h); else h.textContent = group;
       grid = document.createElement("div"); grid.className = "grid"; main.append(grid);
     }
     grid.append(card(run)); shown++;
@@ -212,6 +249,7 @@ button,select{font:inherit;padding:5px 10px;border:1px solid var(--line);border-
 input[type=range]{flex:1;min-width:160px}#clock{min-width:210px;font-variant-numeric:tabular-nums}
 </style></head><body>
 <header><a href="index.html">All runs</a><b id="name"></b><span id="about" class="dim"></span>
+<span id="from" class="dim"></span>
 <span style="margin-left:auto"><a id="prev" href="#">Previous</a> &nbsp; <a id="next" href="#">Next</a></span></header>
 <div id="stage"><canvas id="canvas"></canvas><div id="note"></div>
 <div id="scale"><span id="top"></span><i></i><span>0</span><br>displacement</div></div>
@@ -229,6 +267,13 @@ const note = $("note"), canvas = $("canvas");
 const gl = canvas.getContext("webgl2", {antialias: true});
 const known = typeof CATALOG_INDEX === "undefined" ? [] : CATALOG_INDEX;
 const at = known.findIndex(r => r.file === wanted);
+if (at >= 0 && typeof CATALOG_SOURCES !== "undefined") {
+  const from = $("from"), me = known[at], s = CATALOG_SOURCES;
+  const add = (href, value) => { const a = document.createElement("a"); a.href = href; a.textContent = value; from.append(a); };
+  if (me.source) { from.append("Source: "); add(me.source, "tests/" + me.module + ".py"); }
+  if (me.input) { from.append("; input: "); add(me.input, me.input.split("/").pop() + " of the FEBio test suite"); }
+  else if (me.suite) { from.append("; this module reads inputs of the "); add(s.suite + "/tree/" + s.suiteCommit, "FEBio test suite"); }
+}
 if (at >= 0 && known.length > 1) {
   $("prev").href = "view.html?run=" + encodeURIComponent(known[(at + known.length - 1) % known.length].file);
   $("next").href = "view.html?run=" + encodeURIComponent(known[(at + 1) % known.length].file);
@@ -416,7 +461,13 @@ def main(argv=None):
     p.add_argument("--thumb", default="480x368", metavar="WxH")
     p.add_argument("--seconds", type=float, default=3.0)
     p.add_argument("--force", action="store_true", help="make again what is there")
+    p.add_argument("--repository", default=REPOSITORY, metavar="URL", help="where the tests are published")
+    p.add_argument("--commit", help="the commit of the tests (default: the one checked out)")
+    p.add_argument("--public-only", action="store_true", help="leave out modules that read the model repository")
     args = p.parse_args(argv)
+    if not args.commit:
+        told = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+        args.commit = told.stdout.strip() or "main"
     for module, extra in (("pxr", "usd-core"), ("vtk", "vtk"), ("imageio_ffmpeg", "imageio-ffmpeg")):
         try:
             __import__(module)
@@ -438,9 +489,16 @@ def main(argv=None):
         for name in names
         if name.lower().endswith(videos.EXTENSIONS)
     )
-    runs, failed = [], 0
+    runs, failed, left_out = [], 0, 0
     for n, path in enumerate(files, 1):
         key = os.path.splitext(os.path.relpath(path, catalog))[0].replace(os.sep, "/")
+        module = key.split("/")[0] if "/" in key else ""
+        suite, model_repository = reads_of(module)
+        if args.public_only and (
+            model_repository or about.get(key, {}).get("input", "").startswith("model_repository:")
+        ):
+            left_out += 1
+            continue
         target = os.path.join(out, *key.split("/"))
         os.makedirs(os.path.dirname(target), exist_ok=True)
         try:
@@ -459,10 +517,14 @@ def main(argv=None):
             continue
         entry = about.get(key, {})
         test = entry.get("test", key.replace("/", "."))
+        where = entry.get("input", "")
         runs.append(
             {
                 "file": key,
-                "module": key.split("/")[0] if "/" in key else "",
+                "module": module,
+                "source": f"{args.repository}/blob/{args.commit}/tests/{module}.py" if module else "",
+                "suite": suite,
+                "input": f"{SUITE}/blob/{SUITE_COMMIT}/{where[6:]}" if where.startswith("suite:") else "",
                 "test": test,
                 "name": test.partition(".")[2] or test,
                 "about": entry.get("about", ""),
@@ -471,10 +533,21 @@ def main(argv=None):
         )
     with open(os.path.join(out, "index.js"), "w", encoding="utf-8") as f:
         f.write("const CATALOG_INDEX = " + json.dumps(runs, separators=(",", ":")) + ";\n")
+        sources = {
+            "repository": args.repository,
+            "commit": args.commit,
+            "suite": SUITE,
+            "suiteCommit": SUITE_COMMIT,
+        }
+        f.write("const CATALOG_SOURCES = " + json.dumps(sources) + ";\n")
     for name, text in (("index.html", INDEX), ("view.html", VIEW)):
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             f.write(text)
-    print(f"usd_catalog_site: {len(runs)} runs in {out}" + (f"; {failed} failed" if failed else ""))
+    print(
+        f"usd_catalog_site: {len(runs)} runs in {out}"
+        + (f"; {left_out} left out (model repository)" if left_out else "")
+        + (f"; {failed} failed" if failed else "")
+    )
     return 1 if failed else 0
 
 

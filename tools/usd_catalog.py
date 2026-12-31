@@ -24,7 +24,10 @@ What is written, under FOLDER:
     index.json                                one entry per file: the test,
                                               the first line of its docstring,
                                               nodes, elements by type, states,
-                                              times, the largest displacement
+                                              times, the largest displacement,
+                                              and the input file where the
+                                              model was read from one (under
+                                              FEBIO_TEST_SUITE: "suite:<path>")
 
 In a file: /Model is the default prim, with one child per part. Solids are
 meshes of their outer faces, shells are meshes, beams, trusses and springs
@@ -208,6 +211,25 @@ def write_usd(path, model, frames, times, about):
     stage.GetRootLayer().Save()
 
 
+def input_of(model):
+    """Where `model` was read from, if `read_feb` read it from a file:
+    "suite:<path>" under FEBIO_TEST_SUITE, "model_repository:<path>" under
+    FEBIO_MODEL_REPOSITORY, "repository:<path>" under this repository;
+    otherwise "" (a model built from text, or a file elsewhere)."""
+    path = getattr(model, "_catalog_input", None)
+    if not path:
+        return ""
+    path = os.path.abspath(str(path))
+    for label, base in (
+        ("suite", os.environ.get("FEBIO_TEST_SUITE")),
+        ("model_repository", os.environ.get("FEBIO_MODEL_REPOSITORY")),
+        ("repository", ROOT),
+    ):
+        if base and os.path.normcase(path).startswith(os.path.normcase(os.path.abspath(base)) + os.sep):
+            return f"{label}:{os.path.relpath(path, base).replace(os.sep, '/')}"
+    return ""
+
+
 class Catalog:
     """The runs caught so far and the files written for them."""
 
@@ -269,6 +291,7 @@ class Catalog:
         entry = {
             "test": test,
             "about": doc,
+            "input": input_of(model),
             "nodes": len(nodes),
             "elements": {},
             "states": len(frames),
@@ -304,7 +327,8 @@ class Catalog:
 def install(catalog):
     """Put the catalog between the tests and `steps.run`: the function of
     the module is replaced before the tests are imported, and so is every
-    copy of it that a module of the package holds by name. `TestCase.run`
+    copy of it that a module of the package holds by name. `read_feb` is
+    replaced the same way, to note the file of each model. `TestCase.run`
     names the running test."""
     import febio_warp.analysis.steps as steps
 
@@ -330,11 +354,28 @@ def install(catalog):
 
     run.__doc__, run.__wrapped__ = original.__doc__, original
     steps.run = run
+
+    import febio_warp.io.feb as feb
+
+    read_original = feb.read_feb
+
+    def read_feb(path, *args, **kwargs):
+        model = read_original(path, *args, **kwargs)
+        try:
+            model._catalog_input = path
+        except Exception:  # a model that takes no new attribute
+            pass
+        return model
+
+    read_feb.__doc__, read_feb.__wrapped__ = read_original.__doc__, read_original
+    feb.read_feb = read_feb
     for module in list(sys.modules.values()):
         if getattr(module, "__name__", "").startswith("febio_warp"):
             for name, value in list(vars(module).items()):
                 if value is original:
                     setattr(module, name, run)
+                elif value is read_original:
+                    setattr(module, name, read_feb)
 
     case_run = unittest.TestCase.run
 
