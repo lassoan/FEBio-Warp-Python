@@ -107,6 +107,7 @@ ratio of order 1e4 and carries round-off (2.5e-6 apart).
 
 import json
 import pathlib
+import sys
 import unittest
 
 import numpy as np
@@ -292,6 +293,10 @@ class AgainstFEBioDevelop(unittest.TestCase):
 RELEASE = 0.03 + 1e-9
 OWN_BEFORE = 1e-7
 OWN_RELEASE = 2e-4
+#: Whether this machine takes the stored run's branch through the release,
+#: and the tolerance of the end state where it does not: macOS does not.
+STORED_BRANCH = sys.platform != "darwin"
+OTHER_BRANCH_END = 1e-2
 
 
 class OnThePreset(unittest.TestCase):
@@ -317,7 +322,17 @@ class OnThePreset(unittest.TestCase):
     a soft grasp and round-off grows. Compared at 1e-7 and 2e-4, counts
     equal. The release is at a branch point (docs/design/restart.md, section
     13): on a GPU round-off now and then took one time step to 41 iterations
-    for 19, so there the test runs with both deterministic modes."""
+    for 19, so there the test runs with both deterministic modes.
+
+    Another branch on macOS. An Apple M6 (CPU, Accelerate) takes the same
+    counts for the first 68 time steps and agrees to 8e-8 before the release
+    and 5e-11 in its first six states; the next time step takes 83 iterations
+    for 19, and the run ends with one more time step (84), 705 iterations and
+    234 augmentation reports, the same every time. Both arms hold the same
+    nodes at the end, and the end state is 3.9e-3 of the largest value from
+    the stored one. So on macOS (`STORED_BRANCH` is False) the counts, the
+    attached nodes and the values are compared before the release, and at the
+    end the attached nodes and the values, at `OTHER_BRANCH_END`."""
 
     @comprehensive_tier("the mini clip through its release on the preset; about 25 s on CPU, 35 s on a GPU")
     @deterministic_on_gpu
@@ -332,23 +347,35 @@ class OnThePreset(unittest.TestCase):
         joints = [t for t in system.all_terms if isinstance(t, RigidLockTerm)]
         results = run(system)
         states = results.states
-        self.assertEqual([s.iterations for s in states[1:]], stored["iterations"])
-        self.assertEqual(sum(len(j.augment_log) for j in joints), stored["augmentation_reports"])
+        times = np.array([s.time for s in states])
+        stored_times = np.array(stored["records"][0]["times"])
+        # The states compared one to one: all of them on the stored branch,
+        # those before the release on another (see the class text).
+        same = len(stored_times) if STORED_BRANCH else int((stored_times <= RELEASE).sum())
+        self.assertEqual([s.iterations for s in states[1:same]], stored["iterations"][: same - 1])
+        if STORED_BRANCH:
+            self.assertEqual(len(states), same)
+            self.assertEqual(sum(len(j.augment_log) for j in joints), stored["augmentation_reports"])
         for name, counts in stored["attached"].items():
             with self.subTest(interface=name):
-                self.assertEqual([s.contact.get(name, {}).get("attached nodes", 0) for s in states], counts)
+                attached = [s.contact.get(name, {}).get("attached nodes", 0) for s in states]
+                self.assertEqual(attached[:same], counts[:same])
+                self.assertEqual(attached[-1], counts[-1])
                 self.assertGreater(counts[-1], 0)  # each arm holds its strip
-        times = np.array([s.time for s in states])
-        np.testing.assert_allclose(times, stored["records"][0]["times"], rtol=0, atol=1e-12)
-        release = times > RELEASE
+        np.testing.assert_allclose(times[:same], stored_times[:same], rtol=0, atol=1e-12)
+        np.testing.assert_allclose(times[-1], stored_times[-1], rtol=0, atol=1e-12)
+        release = times[:same] > RELEASE
         records = [r for r in log_records(model) if r.file is None and not r.problem]
         for r, theirs in zip(records, stored["records"], strict=True):
             mine = np.array([record_values(model, r, s) for s in states])
             logged = np.array(theirs["values"])
             scale = abs(logged).max()
             with self.subTest(record=";".join(r.names)):
-                self.assertLessEqual(abs(mine - logged)[~release].max(), OWN_BEFORE * scale)
-                self.assertLessEqual(abs(mine - logged)[release].max(), OWN_RELEASE * scale)
+                self.assertLessEqual(abs(mine[:same] - logged[:same])[~release].max(), OWN_BEFORE * scale)
+                if STORED_BRANCH:
+                    self.assertLessEqual(abs(mine - logged)[release].max(), OWN_RELEASE * scale)
+                else:
+                    self.assertLessEqual(abs(mine[-1] - logged[-1]).max(), OTHER_BRANCH_END * scale)
 
 
 #: The stored run of `mc_clip_chords`, every logged state.
