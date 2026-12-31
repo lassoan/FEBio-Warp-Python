@@ -74,7 +74,9 @@ def command(*args):
 
 class KilledAndRestarted(unittest.TestCase):
     def check(self, name, text, kill_after):
-        where = pathlib.Path(tempfile.mkdtemp())
+        # Resolved, as the run names its files: on macOS the temporary
+        # folder is under /var, a link to /private/var.
+        where = pathlib.Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, where)
         feb = where / f"{name}.feb"
         feb.write_text(text)
