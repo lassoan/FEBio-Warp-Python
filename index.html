@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulation tests</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--fg:#1f2328;--dim:#667;--line:#d0d7de;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#15181c;--fg:#e6e8ea;--dim:#99a;--line:#333a42;--card:#1c2026}}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:inherit}small,.dim{color:var(--dim)}
+
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px;
+ display:flex;gap:16px;align-items:center;flex-wrap:wrap;z-index:2}
+h1{font-size:18px;margin:0}h2{font-size:15px;margin:26px 20px 10px}
+input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);
+ color:var(--fg);min-width:260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:0 20px}
+.card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+ background:var(--card)}
+.card:hover,.card:focus-visible{border-color:#4c8dd6;outline:none}
+.shot{position:relative;aspect-ratio:4/3;background:#fff}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.card p{margin:0;padding:8px 10px 10px}.card b{word-break:break-word;font-weight:600}
+</style></head><body>
+<header><h1>Simulation tests</h1><input id="filter" type="search" placeholder="Filter by test name or text"
+ aria-label="Filter"><span id="count" class="dim"></span></header>
+<main id="main"></main>
+<script src="index.js"></script>
+<script>
+const main = document.getElementById("main"), filter = document.getElementById("filter");
+function text(tag, value, parent) { const e = document.createElement(tag); e.textContent = value; parent.append(e); return e; }
+function card(run) {
+  const a = document.createElement("a");
+  a.className = "card"; a.href = "view.html?run=" + encodeURIComponent(run.file);
+  const shot = document.createElement("div"); shot.className = "shot";
+  const img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = run.file + ".jpg";
+  shot.append(img); a.append(shot);
+  let video = null;
+  const play = () => {
+    if (!video) {
+      video = document.createElement("video");
+      video.muted = true; video.loop = true; video.playsInline = true; video.src = run.file + ".mp4";
+      shot.append(video);
+    }
+    video.style.display = ""; video.play().catch(() => {});
+  };
+  const stop = () => { if (video) { video.pause(); video.currentTime = 0; video.style.display = "none"; } };
+  a.addEventListener("mouseenter", play); a.addEventListener("focus", play);
+  a.addEventListener("mouseleave", stop); a.addEventListener("blur", stop);
+  const p = document.createElement("p");
+  text("b", run.name, p);
+  if (run.about) { p.append(document.createElement("br")); text("span", run.about, p); }
+  p.append(document.createElement("br")); text("small", run.facts, p);
+  a.append(p);
+  return a;
+}
+function draw() {
+  const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
+  main.textContent = "";
+  let shown = 0, group = null, grid = null;
+  for (const run of CATALOG_INDEX) {
+    const hay = (run.test + " " + run.about).toLowerCase();
+    if (!words.every(w => hay.includes(w))) continue;
+    if (run.module !== group) {
+      group = run.module; text("h2", group, main);
+      grid = document.createElement("div"); grid.className = "grid"; main.append(grid);
+    }
+    grid.append(card(run)); shown++;
+  }
+  document.getElementById("count").textContent = shown + " of " + CATALOG_INDEX.length + " runs";
+}
+filter.addEventListener("input", draw); draw();
+</script></body></html>
