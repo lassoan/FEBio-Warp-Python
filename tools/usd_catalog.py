@@ -4,10 +4,10 @@
 
 Runs tests through tools/run_tests.py and, for every model a test solves
 (every call of `febio_warp.analysis.steps.run`), writes one OpenUSD file
-with the shape of the model at each state of the run as a time sample. The
-files open in any OpenUSD viewer that plays time samples: Blender (File,
-Import, Universal Scene Description), usdview, NVIDIA Omniverse.
-tools/usd_catalog_videos.py makes a video of each.
+with the shape of the model at each state of the run as a time sample.
+tools/usd_view.py plays the files in a VTK window, and
+tools/usd_catalog_videos.py makes a video of each. They also open in any
+OpenUSD viewer that plays time samples (Blender, usdview, NVIDIA Omniverse).
 
     uv run --extra dev --with usd-core tools/usd_catalog.py --out catalog --tier quick
     uv run --extra dev --with usd-core tools/usd_catalog.py --out catalog --modules test_ring_in_tube

@@ -79,7 +79,7 @@ def meshes_of(stage):
     return found
 
 
-def scene(meshes, codes, color, window_size):
+def scene(meshes, codes, color, window_size, off_screen=True):
     """The VTK window with one actor per mesh, the camera set to hold the
     points at every one of `codes`. Returns (window, list of (mesh, VTK
     points, scalars or None), the two text actors)."""
@@ -89,7 +89,7 @@ def scene(meshes, codes, color, window_size):
     renderer = vtk.vtkRenderer()
     renderer.SetBackground(1.0, 1.0, 1.0)
     window = vtk.vtkRenderWindow()
-    window.SetOffScreenRendering(1)
+    window.SetOffScreenRendering(1 if off_screen else 0)
     window.SetMultiSamples(4)
     window.SetSize(*window_size)
     window.AddRenderer(renderer)
