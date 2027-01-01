@@ -16,6 +16,10 @@
 #       environment (uv run python). The module only loads in the same
 #       minor version of Python it was built for.
 #   FEBIO_STUDIO_COMMIT=<hash> FEBIO_COMMIT_FOR_FBS=<hash> tools/build_fbs.sh
+#   FBS_OPENMP=/path/to/libomp tools/build_fbs.sh
+#       macOS only: the folder of an OpenMP runtime (see below); default:
+#       Homebrew's libomp.
+#   FBS_JOBS=<n> tools/build_fbs.sh              default: every core
 #
 # Prints the folder to put in FEBIO_WARP_FBS_MODULE:
 #   FEBIO_WARP_FBS_MODULE=<folder> uv run -m unittest discover -s tests -p 'test_febio_studio*.py' -v
@@ -48,14 +52,35 @@ fetch "$WORK/FEBio-master-for-fbs" https://github.com/febiosoftware/FEBio.git "$
 fetch "$WORK/pybind11" https://github.com/pybind/pybind11.git "$PYBIND11_TAG"
 
 BUILD="$WORK/fbs-build"
+# OpenMP on macOS. Apple's compiler has no OpenMP runtime, the project goes on
+# without one, and two of its sources include omp.h: the build then fails in
+# make. FBS_OPENMP names the folder of a runtime (include/omp.h and
+# lib/libomp.dylib; Homebrew: "$(brew --prefix libomp)"), and without it
+# Homebrew's is looked for.
+OPENMP=()
+if [ "$(uname)" = Darwin ]; then
+    OMP="${FBS_OPENMP:-$(brew --prefix libomp 2>/dev/null || true)}"
+    if [ ! -f "$OMP/include/omp.h" ] || [ ! -f "$OMP/lib/libomp.dylib" ]; then
+        echo "build_fbs.sh: no OpenMP runtime (include/omp.h and lib/libomp.dylib) in '$OMP':" \
+            "install libomp, or set FBS_OPENMP to the folder of one" >&2
+        exit 1
+    fi
+    OPENMP=(-DOMP_INC="$OMP/include"
+        "-DOpenMP_C_FLAGS=-Xpreprocessor -fopenmp -I$OMP/include"
+        "-DOpenMP_CXX_FLAGS=-Xpreprocessor -fopenmp -I$OMP/include"
+        -DOpenMP_C_LIB_NAMES=omp -DOpenMP_CXX_LIB_NAMES=omp -DOpenMP_omp_LIBRARY="$OMP/lib/libomp.dylib")
+fi
 # Configure after the sources are in place: the project lists its source
 # files when it is configured.
 cmake -S "$WORK/FEBioStudio/PyLib" -B "$BUILD" \
     -DPYBIND11_DIR="$WORK/pybind11" \
     -DFEBioDir="$WORK/FEBio-master-for-fbs" \
     -DPYTHON_EXECUTABLE="$PYTHON" \
+    ${OPENMP[@]+"${OPENMP[@]}"} \
     -DUSE_TETGEN=OFF > "$BUILD.cmake.log"
-make -C "$BUILD" -j"${FBS_JOBS:-$(nproc)}" > "$BUILD.make.log" 2>&1
+# macOS has no nproc.
+JOBS="${FBS_JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}"
+make -C "$BUILD" -j"$JOBS" > "$BUILD.make.log" 2>&1
 
 "$PYTHON" -c "import sys; sys.path.insert(0, '$BUILD/lib'); import fbs; fbs.post.ReadPlotFile" >&2
 echo "$BUILD/lib"
