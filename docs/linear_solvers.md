@@ -32,6 +32,7 @@ word (`--linear-preset`).
 | `direct`, also named `sparse` | SciPy's sparse LU on the CPU, in FP64. From a GPU run the matrix goes to the host and back at each solve | Runs without a GPU; a check on cuDSS |
 | `cudss`, `cudss-lazy`, `cudss-padded`, `cudss-reuse` | cuDSS on the GPU. They differ in when the pattern is analysed again and the matrix is factored again; the rest of this page | Runs on a GPU |
 | `cg`, `bicgstab`, `gmres` | Warp's iterative methods with a diagonal preconditioner, on the device of the run. No factors, so little memory. `cg` is for a symmetric positive definite matrix | Large compact solids. On thin shells they need hundreds of iterations a solve, and cuDSS was many times faster ([finding](../findings/2026-11-27_cg-against-cudss.md)) |
+| `accelerate`, after `accelerate.enable()` | Apple's Accelerate framework on the CPU of a Mac, on all cores, in FP64: Cholesky, or LDL^T where the tangent is not positive definite; SciPy's sparse LU where it is not symmetric. Not a method of `--linear-solver` yet: a script calls `febio_warp.solvers.linear.accelerate.enable()` first ([design](design/linear_solve.md#a-solver-of-ones-own)) | Runs on a Mac, where `direct` is one core. Checked on small matrices and a few inputs only |
 | A name of your own | A solver added with `warp_linear.register` ([design](design/linear_solve.md#a-solver-of-ones-own)) | A package built on this one |
 
 A solver asked for by name is never replaced by another: where it is not installed, or cannot run

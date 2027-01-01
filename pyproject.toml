@@ -65,6 +65,10 @@ conflicts = [[{ extra = "gpu" }, { extra = "gpu-cu12" }]]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# The C functions of the Accelerate solver, compiled on first use on macOS (solvers/linear/accelerate.py).
+[tool.setuptools.package-data]
+febio_warp = ["solvers/linear/*.c"]
+
 [tool.ruff]
 # Settings follow Warp and Newton so that code moves between the projects without reformatting.
 line-length = 120

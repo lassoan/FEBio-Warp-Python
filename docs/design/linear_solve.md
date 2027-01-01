@@ -156,6 +156,9 @@ declare its own (`registered_precision`), and drop its solvers that fell back to
 `drop_fallen_back()`, called at every run's start (`tests/test_linear_solvers.py`, Register;
 `tests/test_linear_presets.py`, Registered).
 
+`accelerate.enable()` registers one: Apple's Accelerate on macOS (FEBio's `AccelerateSparseSolver`),
+C compiled on first use; not yet a method (`tests/test_accelerate.py`).
+
 ## 6. Current settings and rules
 
 ### cuDSS on the device
