@@ -12,6 +12,13 @@ OpenUSD viewer that plays time samples (Blender, usdview, NVIDIA Omniverse).
     uv run --extra dev --with usd-core tools/usd_catalog.py --out catalog --tier quick
     uv run --extra dev --with usd-core tools/usd_catalog.py --out catalog --modules test_ring_in_tube
 
+On a GPU, install usd-core into the environment in place of --with: in the
+environment that --with makes, CuPy did not find the CUDA libraries of the
+gpu extra, and the tests that use cuDSS ended in errors.
+
+    uv sync --extra dev --extra gpu; uv pip install usd-core
+    uv run --no-sync tools/usd_catalog.py --out catalog --tier comprehensive --device cuda:0
+
 Options of its own: --out FOLDER, --per-test N (the most models kept for one
 test, default 2: a gradient check runs the same model many times), --ascii
 (.usda in place of .usdc), --keep-still (also runs in which nothing moves).
